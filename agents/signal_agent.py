@@ -144,9 +144,9 @@ async def _decide_one(
 
 
 async def _refresh_auto_bias(exchange: Any) -> None:
-    """ADX-weighted auto-bias: enforce direction only when BTC trend is strong
-    (1h ADX > 25). In chop regime (ADX <= 25), allow both directions — that's
-    where mean-rev shines. Walk-forward (2026-05-09): +$96/60d lift, PF 1.27→1.46.
+    """ADX-weighted auto-bias: enforce direction only when BTC trend is VERY strong
+    (1h ADX > 35). Below that, allow both directions — mean-rev shines in chop.
+    Walk-forward (2026-05-11, 6×30d): ADX>35 +$2032/180d vs ADX>25, avg rank 2.0/5.
     """
     if get_direction_bias() != "auto":
         return
@@ -159,8 +159,8 @@ async def _refresh_auto_bias(exchange: Any) -> None:
         log.warning("auto-bias refresh failed: %s", e)
         return
 
-    if btc_adx <= 25:
-        new_bias = "both"  # chop / weak trend — mean-rev free
+    if btc_adx <= 35:
+        new_bias = "both"  # chop / mild trend — mean-rev free
     else:
         new_bias = "long" if btc_trend == "up" else "short" if btc_trend == "down" else "both"
     set_auto_bias_effective(new_bias)
