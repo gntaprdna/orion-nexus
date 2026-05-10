@@ -1,0 +1,14 @@
+.env
+.env.local
+data/
+.claude/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+*:Zone.Identifier
+.DS_Store
