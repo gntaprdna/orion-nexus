@@ -334,6 +334,7 @@ class Exchange:
             from memory.positions import record_open
             entry = float((result.get("info") or {}).get("avgPrice") or 0) or float(self.fetch_ticker(symbol).get("last") or 0)
             record_open(symbol, "long", qty, entry)
+            log.info("ENTRY FILLED: BUY %s qty=%s entry=%s", symbol, qty, entry)
         except Exception as e:
             log.warning("record_open failed for %s: %s", symbol, e)
         return result
@@ -349,6 +350,7 @@ class Exchange:
             from memory.positions import record_open
             entry = float((result.get("info") or {}).get("avgPrice") or 0) or float(self.fetch_ticker(symbol).get("last") or 0)
             record_open(symbol, "short", qty, entry)
+            log.info("ENTRY FILLED: SELL %s qty=%s entry=%s", symbol, qty, entry)
         except Exception as e:
             log.warning("record_open failed for %s: %s", symbol, e)
         return result
